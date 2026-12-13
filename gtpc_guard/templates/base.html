@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTPC Secure — Orange Burkina</title>
+<!-- Bibliothèque servie localement : aucune dépendance à Internet sur le poste de supervision -->
+<script src="{{ url_for('static', filename='chart.umd.min.js') }}"></script>
+<style>
+/* Charte inspirée de l'identité Orange : noir, blanc, orange #FF7900 en accent,
+   formes carrées, typographie Helvetica grasse. Les couleurs de niveau de menace
+   sont volontairement distinctes de l'orange de marque pour éviter toute confusion. */
+:root{
+  --orange:#ff7900; --orange-d:#f16e00; --orange-l:#fff4eb;
+  --noir:#000000; --noir-2:#141414; --gris-f:#333333; --blanc:#ffffff;
+  --bg:#ffffff; --panel:#ffffff; --bord:#cccccc; --bord-l:#eeeeee;
+  --txt:#000000; --txt-gris:#666666;
+  /* niveaux de menace (palette fonctionnelle) */
+  --niv-normal:#32c832; --niv-suspect:#ffcc00; --niv-eleve:#cd3c14; --niv-critique:#8b0000;
+  --info:#527edb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;display:flex;min-height:100vh;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:9px;height:9px;} ::-webkit-scrollbar-thumb{background:#bbb;}
+a{text-decoration:none;color:inherit;}
+
+/* ---------- Barre latérale noire ---------- */
+nav{width:236px;flex-shrink:0;background:var(--noir);color:var(--blanc);height:100vh;position:sticky;top:0;display:flex;flex-direction:column;}
+.nav-brand{display:flex;align-items:flex-end;gap:12px;padding:20px;}
+.nav-logo{width:52px;height:52px;display:block;flex-shrink:0;}
+.nav-brand-txt{font-size:17px;font-weight:700;line-height:1.05;}
+.nav-brand-txt span{display:block;font-size:11px;color:var(--orange);font-weight:700;margin-top:4px;}
+.nav-sec{font-size:11px;color:#999;padding:24px 20px 8px;font-weight:700;}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px 20px;color:#ddd;font-size:14px;font-weight:700;border-left:4px solid transparent;}
+.nav-link:hover{color:var(--orange);}
+.nav-link.active{color:var(--blanc);background:var(--noir-2);border-left-color:var(--orange);}
+.nav-link .ic{width:18px;text-align:center;font-size:15px;}
+.nav-foot{margin-top:auto;padding:16px 20px;border-top:1px solid var(--gris-f);font-size:12px;color:#999;line-height:1.5;}
+.nav-foot b{color:var(--blanc);}
+.nav-foot a{color:var(--orange);font-weight:700;}
+.nav-foot a:hover{text-decoration:underline;}
+
+/* ---------- Contenu ---------- */
+main{flex:1;padding:28px 36px 60px;max-width:1540px;}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:26px;flex-wrap:wrap;gap:14px;border-bottom:2px solid var(--noir);padding-bottom:14px;}
+.page-title{font-size:26px;font-weight:700;margin:0;letter-spacing:-.3px;}
+.page-sub{color:var(--txt-gris);font-size:14px;margin:4px 0 0;}
+.pills{display:flex;gap:8px;flex-wrap:wrap;}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:var(--panel);border:1px solid var(--bord);font-size:13px;font-weight:700;}
+.dot{width:10px;height:10px;background:#bbb;}
+.dot.on{background:var(--niv-normal);} .dot.off{background:var(--niv-eleve);}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:24px;border:1px solid var(--bord);}
+.card{background:var(--panel);padding:18px 20px;position:relative;border-right:1px solid var(--bord);}
+.card:last-child{border-right:none;}
+.card .ic-bg{display:none;}
+.card .label{font-size:13px;color:var(--txt-gris);font-weight:700;}
+.card .value{font-size:36px;font-weight:700;margin-top:6px;line-height:1;font-variant-numeric:tabular-nums;}
+.card .sub{font-size:12px;color:var(--txt-gris);margin-top:6px;}
+
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:24px;}
+.grid-gauge{display:grid;grid-template-columns:300px 1fr;gap:24px;margin-bottom:24px;}
+.panel{background:var(--panel);border:1px solid var(--bord);padding:20px 22px;}
+.panel h3{margin:0 0 16px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.panel h3::before{content:"";width:10px;height:10px;background:var(--orange);flex-shrink:0;}
+.panel h3 .n{color:var(--txt-gris);font-weight:400;font-size:13px;}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+thead th{text-align:left;padding:10px;color:var(--noir);font-weight:700;font-size:12.5px;border-bottom:2px solid var(--noir);}
+tbody td{padding:10px;border-bottom:1px solid var(--bord-l);}
+tbody tr:hover{background:var(--orange-l);}
+tbody tr.clic{cursor:pointer;}
+.mono{font-family:ui-monospace,Consolas,"DejaVu Sans Mono",monospace;font-size:13px;}
+
+/* ---------- Niveaux de menace (badges carrés) ---------- */
+.chip{display:inline-flex;align-items:center;padding:3px 8px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;}
+.chip.NORMAL{background:var(--niv-normal);color:var(--noir);}
+.chip.SUSPECT,.chip.SUSPECT_CSR,.chip.SUSPECT_ECHO{background:var(--niv-suspect);color:var(--noir);}
+.chip.ELEVE,.chip.MENACE_ELEVE{background:var(--niv-eleve);color:var(--blanc);}
+.chip.CRITIQUE,.chip.MENACE_CRITIQUE,.chip.BLOCAGE{background:var(--niv-critique);color:var(--blanc);}
+.chip.LIMITATION{background:var(--info);color:var(--blanc);}
+.chip.DEBLOCAGE{background:var(--blanc);color:var(--noir);box-shadow:inset 0 0 0 2px var(--niv-normal);}
+.chip.SYSTEME{background:#eeeeee;color:var(--noir);}
+.chip.DISTRIBUE{background:var(--niv-critique);color:var(--blanc);}
+
+/* Barre de score */
+.scorebar{display:flex;align-items:center;gap:10px;}
+.scorebar .track{flex:1;height:8px;background:var(--bord-l);overflow:hidden;min-width:60px;}
+.scorebar .fill{height:100%;transition:width .4s;}
+.scorebar .num{font-weight:700;font-size:13.5px;min-width:30px;font-variant-numeric:tabular-nums;}
+
+/* ---------- Boutons (style Orange : orange plein, texte noir) ---------- */
+.btn{background:var(--orange);color:var(--noir);border:2px solid var(--orange);padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+.btn:hover{background:var(--noir);border-color:var(--noir);color:var(--blanc);}
+.btn.ghost{background:var(--blanc);color:var(--noir);border:2px solid var(--noir);}
+.btn.ghost:hover{background:var(--noir);color:var(--blanc);}
+.mini-btn{background:var(--blanc);color:var(--noir);border:2px solid var(--noir);padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;}
+.mini-btn:hover{background:var(--noir);color:var(--blanc);}
+.progress{width:56px;height:6px;background:var(--bord-l);overflow:hidden;display:inline-block;vertical-align:middle;margin-left:8px;}
+.progress span{display:block;height:100%;background:var(--noir);}
+.empty{color:var(--txt-gris);font-size:14px;text-align:center;padding:36px 0;}
+
+.filters{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.filters select,.filters input{background:var(--panel);border:2px solid var(--bord);padding:8px 12px;font-size:13.5px;font-family:inherit;color:var(--txt);}
+.filters select:focus,.filters input:focus{outline:none;border-color:var(--orange);}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--noir);color:var(--blanc);padding:13px 19px;font-size:14px;font-weight:700;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:99;border-left:6px solid var(--orange);}
+.toast.show{opacity:1;transform:translateY(0);}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--noir);font-size:14px;font-weight:700;margin-bottom:14px;}
+.back-link:hover{color:var(--orange-d);}
+
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(2,1fr);} .grid2,.grid-gauge{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">
+    <img class="nav-logo" src="{{ url_for('static', filename='logo-orange.png') }}" alt="Orange">
+    <div class="nav-brand-txt">GTPC Secure<span>Burkina Faso</span></div>
+  </div>
+  <div class="nav-sec">Centre de sécurité</div>
+  <a class="nav-link {% if page=='supervision' %}active{% endif %}" href="/"><span class="ic">◉</span> Supervision</a>
+  <a class="nav-link {% if page=='journaux' %}active{% endif %}" href="/journaux"><span class="ic">▤</span> Journaux</a>
+  <div class="nav-foot">
+    {% if operateur %}Connecté : <b>{{ operateur }}</b><br>
+    <span style="color:var(--orange);font-weight:700">{{ 'administrateur' if role == 'admin' else 'observateur' }}</span><br>
+    <a href="/deconnexion">Se déconnecter</a><br><br>{% endif %}
+    Protection de la signalisation<br><b>GTP-C</b> · cœur 4G / EPC
+  </div>
+</nav>
+<main>{% block contenu %}{% endblock %}</main>
+<div class="toast" id="toast"></div>
+<script>
+function toast(m){const t=document.getElementById('toast');t.innerText=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);}
+async function post(url,body){
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  if(r.status===401){location='/connexion';return;}
+  const d=await r.json();toast(d.message||'Action effectuée');return d;}
+function chip(v){return `<span class="chip ${v}">${v.replace(/_/g,' ')}</span>`;}
+function couleurScore(s){ if(s>=85)return '#8b0000'; if(s>=60)return '#cd3c14'; if(s>=30)return '#e0a800'; return '#32c832'; }
+function barreScore(s){ return `<div class="scorebar"><span class="num" style="color:${couleurScore(s)}">${s}</span><div class="track"><div class="fill" style="width:${s}%;background:${couleurScore(s)}"></div></div></div>`; }
+</script>
+{% block script %}{% endblock %}
+</body>
+</html>

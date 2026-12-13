@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="topbar">
+  <div>
+    <h1 class="page-title">Journaux de sécurité</h1>
+    <p class="page-sub">Historique complet des événements de détection et de protection</p>
+  </div>
+  <span class="pill"><b id="total">0</b>&nbsp;événements enregistrés</span>
+</div>
+
+<div class="filters">
+  <select id="f_type" onchange="charger()">
+    <option value="">Tous les types</option>
+    <option value="SUSPECT">Suspect</option>
+    <option value="MENACE_ELEVE">Menace élevée</option>
+    <option value="MENACE_CRITIQUE">Menace critique</option>
+    <option value="BLOCAGE">Blocage</option>
+    <option value="LIMITATION">Limitation</option>
+    <option value="DEBLOCAGE">Levée de mesure</option>
+    <option value="SYSTEME">Système</option>
+  </select>
+  <input id="f_source" placeholder="Filtrer par source (IP)" oninput="charger()">
+  <button class="btn ghost" onclick="document.getElementById('f_type').value='';document.getElementById('f_source').value='';charger()">Réinitialiser</button>
+</div>
+
+<div class="panel">
+  <table><thead><tr><th>Horodatage</th><th>Type</th><th>Source</th><th>Détail</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="empty" id="vide" style="display:none">Aucun événement correspondant</div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+function typeChip(t){
+  if(t.startsWith('SUSPECT')) return 'SUSPECT';
+  if(t.startsWith('MENACE_')) return t.replace('MENACE_','');
+  return t;
+}
+async function charger(){
+  const t=document.getElementById('f_type').value;
+  const s=document.getElementById('f_source').value;
+  const data=await (await fetch(`/api/evenements?type=${encodeURIComponent(t)}&source=${encodeURIComponent(s)}`)).json();
+  document.getElementById('vide').style.display=data.length?'none':'block';
+  document.getElementById('tb').innerHTML=data.map(e=>
+    `<tr><td class="mono">${e.horodatage}</td><td>${chip(typeChip(e.type))}</td>
+     <td class="mono">${e.source&&e.source!=='-'?`<a href="/source/${e.source}" style="color:var(--orange-d)">${e.source}</a>`:'-'}</td><td>${e.detail||''}</td></tr>`).join('');
+}
+async function majTotal(){try{const d=await (await fetch('/api/etat')).json();document.getElementById('total').innerText=d.total_evenements;}catch(e){}}
+setInterval(()=>{charger();majTotal();},3000);charger();majTotal();
+</script>
+{% endblock %}

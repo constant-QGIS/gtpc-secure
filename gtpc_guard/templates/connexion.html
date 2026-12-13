@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion — GTPC Secure</title>
+<style>
+:root{--orange:#ff7900;--noir:#000;--blanc:#fff;--bord:#ccc;--gris:#666;--erreur:#cd3c14;}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--blanc);color:var(--noir);}
+.gauche{width:42%;background:var(--noir);color:var(--blanc);display:flex;flex-direction:column;justify-content:space-between;padding:40px;}
+.logo{width:88px;height:88px;display:block;}
+.gauche h1{font-size:34px;line-height:1.1;margin:0 0 12px;}
+.gauche p{color:#bbb;font-size:15px;line-height:1.5;margin:0;max-width:380px;}
+.gauche small{color:#888;font-size:12px;}
+.droite{flex:1;display:flex;align-items:center;justify-content:center;padding:40px;}
+form{width:100%;max-width:360px;}
+form h2{font-size:24px;margin:0 0 6px;}
+form .sub{color:var(--gris);font-size:14px;margin:0 0 28px;}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px;}
+input{width:100%;padding:11px 12px;border:2px solid var(--bord);font-size:15px;font-family:inherit;margin-bottom:18px;}
+input:focus{outline:none;border-color:var(--orange);}
+button{width:100%;padding:12px;background:var(--orange);border:2px solid var(--orange);color:var(--noir);font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;}
+button:hover{background:var(--noir);border-color:var(--noir);color:var(--blanc);}
+.erreur{border-left:6px solid var(--erreur);background:#fbeae6;padding:10px 12px;font-size:14px;font-weight:700;margin-bottom:18px;}
+@media (max-width:800px){.gauche{display:none;}}
+</style>
+</head>
+<body>
+<div class="gauche">
+  <img class="logo" src="{{ url_for('static', filename='logo-orange.png') }}" alt="Orange">
+  <div>
+    <h1>GTPC Secure</h1>
+    <p>Détection et protection contre le déni de service sur la signalisation GTP-C du cœur de réseau 4G.</p>
+  </div>
+  <small>Accès réservé aux opérateurs autorisés. Toute connexion est journalisée.</small>
+</div>
+<div class="droite">
+  <form method="post">
+    <h2>Connexion</h2>
+    <p class="sub">Centre de sécurité — Orange Burkina Faso</p>
+    {% if erreur %}<div class="erreur">{{ erreur }}</div>{% endif %}
+    <label for="identifiant">Identifiant</label>
+    <input id="identifiant" name="identifiant" autocomplete="username" required autofocus>
+    <label for="mot_de_passe">Mot de passe</label>
+    <input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="current-password" required>
+    <button type="submit">Se connecter</button>
+  </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block contenu %}
+<a href="/" class="back-link">← Retour à la supervision</a>
+<div class="topbar">
+  <div>
+    <h1 class="page-title">Analyse de la source <span class="mono" style="color:var(--orange-d)">{{ ip }}</span></h1>
+    <p class="page-sub">Décomposition du score de menace et historique des événements</p>
+  </div>
+  <div id="statut-bloc"></div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h3>Décomposition du score de menace <span class="n">pourquoi cette source est jugée ainsi</span></h3>
+    <div id="decompo"></div>
+    <div class="empty" id="e-decompo" style="display:none">Cette source n'a pas de trafic actif actuellement</div>
+  </div>
+  <div class="panel" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <h3 style="align-self:flex-start">Score actuel</h3>
+    <canvas id="jauge" width="200" height="130"></canvas>
+    <div style="text-align:center;margin-top:-28px">
+      <div id="score" style="font-size:38px;font-weight:900">0</div>
+      <div id="niveau" class="chip NORMAL" style="margin-top:4px">NORMAL</div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>Historique des événements de cette source <span class="n" id="n-ev"></span></h3>
+  <table><thead><tr><th>Horodatage</th><th>Type</th><th>Détail</th></tr></thead><tbody id="tb-ev"></tbody></table>
+  <div class="empty" id="e-ev" style="display:none">Aucun événement enregistré pour cette source</div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+const IP="{{ ip }}";
+const LIBELLES={debit:"Débit de messages",
+  occupation_coeur:"Pression sur le cœur (occupation du SGW-C)",
+  entropie_imsi:"Régularité des IMSI (signature de script)",
+  sessions_incompletes:"Sessions créées sans suppression",
+  usurpation_coeur:"Usurpation d'une adresse d'équipement cœur",
+  nouveaute:"Source inconnue du réseau"};
+const POIDS_MAX={debit:35,occupation_coeur:25,entropie_imsi:30,sessions_incompletes:15,usurpation_coeur:10,nouveaute:10};
+
+const jc=document.getElementById('jauge').getContext('2d');
+let jauge=new Chart(jc,{type:'doughnut',
+  data:{datasets:[{data:[0,100],backgroundColor:['#32c832','#eef0f3'],borderWidth:0,circumference:180,rotation:270}]},
+  options:{cutout:'70%',plugins:{legend:{display:false},tooltip:{enabled:false}},responsive:false}});
+
+async function refresh(){
+  let d; try{ d=await (await fetch('/api/source/'+IP)).json(); }catch(e){ return; }
+
+  const details=Object.values(d.details||{});
+  const principal=details.sort((a,b)=>b.score-a.score)[0];
+
+  const sb=document.getElementById('statut-bloc');
+  if(d.bloquee && d.info_bloc){
+    const m=d.info_bloc.mode==='limitation'?'LIMITATION':'BLOCAGE';
+    sb.innerHTML=`<span class="pill">${chip(m)} &nbsp;${d.info_bloc.restant}s restant</span>`;
+  } else { sb.innerHTML=`<span class="pill">Aucune mesure active</span>`; }
+
+  if(principal){
+    const s=principal.score;
+    jauge.data.datasets[0].data=[s,100-s];
+    jauge.data.datasets[0].backgroundColor=[couleurScore(s),'#eef0f3'];jauge.update();
+    document.getElementById('score').innerText=Math.round(s);
+    document.getElementById('score').style.color=couleurScore(s);
+    const nv=document.getElementById('niveau');nv.innerText=principal.niveau;nv.className='chip '+principal.niveau;
+
+    document.getElementById('e-decompo').style.display='none';
+    const c=principal.contributions||{};
+    document.getElementById('decompo').innerHTML=Object.keys(LIBELLES).map(k=>{
+      const val=c[k]||0; const max=POIDS_MAX[k]; const pct=(val/max)*100;
+      const actif=val>0;
+      return `<div style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px">
+          <span style="font-weight:${actif?700:400};color:${actif?'#000':'#98a2b3'}">${LIBELLES[k]}</span>
+          <span class="mono" style="font-weight:700;color:${actif?couleurScore(principal.score):'#98a2b3'}">+${val} / ${max}</span></div>
+        <div class="track" style="height:8px;background:#eef0f3;overflow:hidden">
+          <div style="width:${pct}%;height:100%;background:${actif?couleurScore(principal.score):'#d0d5dd'};transition:width .4s"></div></div>
+      </div>`;}).join('');
+  } else {
+    document.getElementById('e-decompo').style.display='block';
+    document.getElementById('decompo').innerHTML='';
+    document.getElementById('score').innerText='0';
+    jauge.data.datasets[0].data=[0,100];jauge.data.datasets[0].backgroundColor=['#32c832','#eef0f3'];jauge.update();
+    document.getElementById('niveau').innerText='NORMAL';document.getElementById('niveau').className='chip NORMAL';
+  }
+
+  const ev=d.evenements||[];
+  document.getElementById('n-ev').innerText=ev.length?`(${ev.length})`:'';
+  document.getElementById('e-ev').style.display=ev.length?'none':'block';
+  document.getElementById('tb-ev').innerHTML=ev.map(e=>{
+    let t=e.type; if(t.startsWith('SUSPECT'))t='SUSPECT'; else if(t.startsWith('MENACE_'))t=t.replace('MENACE_','');
+    return `<tr><td class="mono">${e.horodatage}</td><td>${chip(t)}</td><td>${e.detail||''}</td></tr>`;}).join('');
+}
+setInterval(refresh,1200);refresh();
+</script>
+{% endblock %}

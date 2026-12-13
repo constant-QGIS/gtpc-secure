@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTPC Secure</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='gtpc.css') }}">
+</head>
+<body data-role="{{ role }}">
+<div class="app">
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <aside class="side">
+    <div class="brand">
+      <div class="mk">GS</div>
+      <div>
+        <div class="nm">GTPC&nbsp;Secure</div>
+        <div class="sb">Supervision GTP-C</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="sec">Supervision</div>
+      <a data-vue="tableau" class="on">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>Tableau de bord</span>
+      </a>
+      <a data-vue="trafic">
+        <svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 5-7 4 5"/></svg>
+        <span>Analyse du trafic</span>
+      </a>
+      <a data-vue="detection">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <span>Détection</span>
+        <em class="ct" id="ct-detection">0</em>
+      </a>
+      <a data-vue="protection">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg>
+        <span>Protection</span>
+        <em class="ct" id="ct-protection">0</em>
+      </a>
+      <a data-vue="journaux">
+        <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <span>Journaux</span>
+      </a>
+      <div class="sec">Système</div>
+      <a data-vue="parametres">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+        <span>Paramètres</span>
+      </a>
+      <a data-vue="apropos">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span>À propos</span>
+      </a>
+    </nav>
+    <div class="foot">
+      <div><b>{{ operateur }}</b></div>
+      <div id="foot-maj">En attente de données…</div>
+    </div>
+  </aside>
+
+  <!-- ===================== CONTENU ===================== -->
+  <div class="main">
+    <header class="topbar">
+      <div class="tt">
+        <h1 id="vue-titre">Tableau de bord</h1>
+        <p id="vue-sous">Vue d'ensemble de la supervision GTP-C</p>
+      </div>
+      <div class="sys">
+        <span class="chip stale" id="chip-capture"><span class="d"></span>Capture —</span>
+        <span class="chip" id="chip-mode"><span class="d"></span>Mode —</span>
+        <span class="clock mono" id="horloge">--:--:--</span>
+        <span class="who">
+          <span class="av">{{ (operateur[:2] if operateur else 'OP') | upper }}</span>
+          <span>
+            <span class="nm">{{ operateur }}</span><br>
+            <span class="rl">{{ 'Administrateur' if role == 'admin' else 'Observateur' }}</span>
+          </span>
+        </span>
+        <a class="btn sm" href="/deconnexion">Quitter</a>
+      </div>
+    </header>
+
+    <!-- bannière hors-ligne -->
+    <div id="horsligne" class="note" style="margin:16px 20px 0;border-left-color:var(--crit);display:none">
+      Connexion au serveur interrompue — les valeurs affichées datent de la dernière mesure. Nouvelle tentative en cours…
+    </div>
+
+    <!-- TABLEAU DE BORD -->
+    <section class="view" data-vue="tableau">
+      <div class="grid g4 tb-row1">
+        <div class="card">
+          <div class="chead"><h3>Occupation du cœur (SGW-C)</h3></div>
+          <div class="cbody"><div class="donutwrap sm"><canvas id="tb-occ"></canvas>
+            <div class="donutc"><div class="big" id="occ-pct">—</div><div class="sm" id="occ-sub"></div></div></div>
+            <div class="legend sq col" id="occ-leg"></div></div>
+        </div>
+        <div class="card">
+          <div class="chead"><h3>État des sources</h3><span class="sub" id="niv-sub">0 source</span></div>
+          <div class="cbody"><div class="tb-bars"><canvas id="tb-niv"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="chead"><h3>Score global de menace</h3></div>
+          <div class="cbody"><div class="donutwrap sm"><canvas id="tb-score-d"></canvas>
+            <div class="donutc"><div class="big" id="score-val">0</div><div class="sm" id="score-sub">—</div></div></div></div>
+        </div>
+        <div class="card">
+          <div class="chead"><h3>Débit CSR</h3></div>
+          <div class="cbody tb-stat"><div class="vl" id="kp-csr">—</div><div class="st">toutes sources confondues</div>
+            <div class="spark sp2"><canvas id="sp-csr"></canvas></div></div>
+        </div>
+      </div>
+      <div class="tb-row2">
+        <div class="card tb-evo-card">
+          <div class="chead"><h3>Évolution du trafic GTP-C</h3><span class="sub">débit Create Session (CSR/s)</span></div>
+          <div class="cbody"><div class="tb-evo"><canvas id="tb-evo"></canvas></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSE DU TRAFIC -->
+    <section class="view" data-vue="trafic" hidden>
+      <div class="grid g4" id="tr-kpi"></div>
+      <div class="card">
+        <div class="chead"><h3>Topologie du cœur EPC</h3><span class="sub">architecture vérifiée · Open5GS v2.8.0</span>
+          <span class="sub sc-hint">cliquer un équipement ou un lien · glisser pour pivoter</span></div>
+        <div class="cbody">
+          <div id="coeur3d" class="scene3d"></div>
+          <div id="tr-coeur" hidden></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="chead"><h3>Sources de signalisation observées</h3><span class="sub">débit par source sur la fenêtre de mesure</span></div>
+        <div class="twrap"><table id="tr-table"><thead><tr>
+          <th>Source</th><th>Type</th><th class="num">Débit (CSR/s)</th><th class="num">Seuil</th><th>Niveau</th>
+        </tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- DÉTECTION -->
+    <section class="view" data-vue="detection" hidden>
+      <div class="grid g4" id="dt-kpi"></div>
+      <div class="grid g2a">
+        <div class="card">
+          <div class="chead"><h3>Sources évaluées</h3><span class="sub">score de risque et niveau courant</span></div>
+          <div class="twrap"><table id="dt-table"><thead><tr>
+            <th>Source</th><th>Type</th><th class="num">Débit</th><th class="num">Score</th><th>Niveau</th>
+          </tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="chead"><h3>Détail du signalement</h3><span class="sub" id="dt-sel">Sélectionnez une source</span></div>
+          <div class="cbody" id="dt-detail"><div class="empty">Cliquez une ligne pour voir la contribution de chaque signal.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROTECTION -->
+    <section class="view" data-vue="protection" hidden>
+      <div class="grid g4" id="pr-kpi"></div>
+      <div class="grid g2a">
+        <div class="card">
+          <div class="chead"><h3>Mesures actives</h3><span class="sub">restrictions en vigueur</span></div>
+          <div class="twrap"><table id="pr-table"><thead><tr>
+            <th>Source</th><th>Mesure</th><th class="num">Expiration</th><th></th>
+          </tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="chead"><h3>Commandes</h3><span class="sub">pilotage de la réponse</span></div>
+          <div class="cbody" id="pr-cmd"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNAUX -->
+    <section class="view" data-vue="journaux" hidden>
+      <div class="card p">
+        <div class="toolbar">
+          <input type="search" id="jx-q" placeholder="Filtrer par source, type, détail…">
+          <select id="jx-type"><option value="">Tous les types</option></select>
+          <span class="sub" id="jx-count" style="margin-left:auto;color:var(--slate)"></span>
+          <a id="jx-dl" class="btn sm" href="/api/evenements.csv">Télécharger (CSV)</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="twrap"><table id="jx-table"><thead><tr>
+          <th>Horodatage</th><th>Type</th><th>Source</th><th>Détail</th>
+        </tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- PARAMÈTRES -->
+    <section class="view" data-vue="parametres" hidden>
+      <div class="grid g2">
+        <div class="card">
+          <div class="chead"><h3>Seuils de détection</h3><span class="sub">valeurs appliquées par le moteur</span></div>
+          <div class="cbody" id="pa-seuils"><div class="empty">Chargement…</div></div>
+        </div>
+        <div class="card">
+          <div class="chead"><h3>Réponse automatique</h3><span class="sub">paramètres de protection</span></div>
+          <div class="cbody" id="pa-prot"><div class="empty">Chargement…</div></div>
+        </div>
+      </div>
+      <div class="note">Ces valeurs reflètent la configuration appliquée par le moteur. Cette page est en lecture seule.</div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section class="view" data-vue="apropos" hidden>
+      <div class="card p">
+        <h2 style="font-size:16px;margin-bottom:6px">GTPC&nbsp;Secure</h2>
+        <p style="color:var(--slate);max-width:62ch">Système de détection et de protection contre les attaques par déni de service sur la signalisation GTP-C (interface S11) d'un cœur de réseau 4G EPC. GTPC&nbsp;Secure observe le trafic, qualifie les sources et applique des mesures de protection, <b>sans modifier le cœur de l'opérateur</b>.</p>
+        <dl class="kv" style="margin-top:16px;max-width:460px">
+          <dt>Interface surveillée</dt><dd>S11 (MME ↔ SGW-C)</dd>
+          <dt>Protocole</dt><dd>GTPv2-C · TS 29.274</dd>
+          <dt>Cœur de référence</dt><dd>Open5GS v2.8.0</dd>
+          <dt>Position</dt><dd>externe au cœur</dd>
+        </dl>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='three.min.js') }}"></script>
+<script src="{{ url_for('static', filename='OrbitControls.js') }}"></script>
+<script src="{{ url_for('static', filename='coeur3d.js') }}"></script>
+<script src="{{ url_for('static', filename='gtpc.js') }}"></script>
+
+<!-- GTPC Secure : alarme sonore (ajout presentation, ne touche pas le moteur) -->
+<div id="gs-alarme" style="display:none;align-items:center;gap:12px;background:#fbe9e8;border-bottom:2px solid #c0261f;color:#7a1a15;font-weight:600;font-size:14px;padding:9px 18px;font-family:inherit">
+  <span style="width:9px;height:9px;border-radius:50%;background:#c0261f;flex:none"></span>
+  <span>Attaque détectée : <span id="gs-alarme-txt"></span></span>
+  <span style="margin-left:auto;display:flex;gap:8px">
+    <button id="gs-alarme-mute" style="font-size:12.5px;font-weight:600;border:1px solid #e0a7a2;background:#fff;color:#7a1a15;border-radius:7px;padding:5px 11px;cursor:pointer">Couper le son</button>
+    <button id="gs-alarme-x" style="border:1px solid #e0a7a2;background:#fff;color:#7a1a15;border-radius:7px;padding:5px 10px;cursor:pointer">✕</button>
+  </span>
+</div>
+<script>
+(function(){
+  var ctx=null, arme=false, muet=false, enAlarme=false, cache=false, timer=null;
+  var barre=document.getElementById("gs-alarme");
+  var txt=document.getElementById("gs-alarme-txt");
+  var mute=document.getElementById("gs-alarme-mute");
+  var x=document.getElementById("gs-alarme-x");
+  try{ var main=document.querySelector(".main"), vue=main&&main.querySelector(".view");
+       if(main&&vue&&barre) main.insertBefore(barre, vue); }catch(e){}
+  function armer(){ if(arme) return; try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==="suspended") ctx.resume(); arme=true; }catch(e){} }
+  document.addEventListener("click", armer);
+  if(mute) mute.addEventListener("click", function(ev){ ev.stopPropagation(); muet=!muet; mute.textContent=muet?"Réactiver le son":"Couper le son"; });
+  if(x) x.addEventListener("click", function(ev){ ev.stopPropagation(); cache=true; barre.style.display="none"; });
+  function bip(){ if(!arme||muet||!ctx) return;
+    try{ var o=ctx.createOscillator(), g=ctx.createGain(); o.type="square"; o.frequency.value=880; g.gain.value=0.14;
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.22);}catch(e){} }
+  function motifDe(e){ if(!e) return null;
+    var sc=(typeof e.score_global==="number")?e.score_global:0;
+    var dist=e.distribue&&e.distribue.actif;
+    var bloq=e.sources_bloquees&&Object.keys(e.sources_bloquees).length>0;
+    if(dist) return "attaque distribuée (alerte)";
+    if(bloq) return "source bloquée";
+    if(sc>=60) return "source à niveau élevé";
+    return null; }
+  function demarrer(m){ enAlarme=true; txt.textContent=m; if(!cache) barre.style.display="flex";
+    if(!timer){ bip(); timer=setInterval(bip,1500); } }
+  function arreter(){ enAlarme=false; barre.style.display="none"; cache=false;
+    if(timer){ clearInterval(timer); timer=null; } }
+  function verifier(){ fetch("/api/etat",{credentials:"same-origin"})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(e){ var m=motifDe(e);
+        if(m){ if(!enAlarme) demarrer(m); else { txt.textContent=m; if(!cache) barre.style.display="flex"; } }
+        else { if(enAlarme) arreter(); } })
+      .catch(function(){}); }
+  setInterval(verifier,2000); verifier();
+})();
+</script>
+</body>
+</html>

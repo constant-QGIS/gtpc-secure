@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pem
+*.pid
+.*.pid
+gunicorn.ctl
+_sauvegarde_*/
+*.bak
+*.bak*

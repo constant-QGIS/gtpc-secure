@@ -1,0 +1,73 @@
+Reseau vivant a etats | centre=105 (~10%) +/-22 | periode=140s | pool=177 | source=172.22.0.1 | reception=socket
+Ctrl+C = fermeture propre des sessions actives.
+[reseau] actifs~  0 cible~102 | attente=0 inconnus=0 | CSR=10 crees_ok=0 crees_inconnus=0 | DEL=0 suppr_ok=0 suppr_inconnus=0
+[reseau] actifs~ 47 cible~108 | attente=1 inconnus=2 | CSR=60 crees_ok=47 crees_inconnus=2 | DEL=0 suppr_ok=0 suppr_inconnus=0
+[reseau] actifs~ 96 cible~111 | attente=1 inconnus=3 | CSR=110 crees_ok=96 crees_inconnus=3 | DEL=0 suppr_ok=0 suppr_inconnus=0
+[reseau] actifs~ 97 cible~121 | attente=4 inconnus=18 | CSR=121 crees_ok=97 crees_inconnus=18 | DEL=0 suppr_ok=0 suppr_inconnus=0
+[reseau] actifs~ 97 cible~121 | attente=3 inconnus=24 | CSR=132 crees_ok=105 crees_inconnus=24 | DEL=11 suppr_ok=8 suppr_inconnus=0
+[reseau] actifs~ 97 cible~125 | attente=0 inconnus=28 | CSR=139 crees_ok=111 crees_inconnus=28 | DEL=14 suppr_ok=14 suppr_inconnus=0
+[reseau] actifs~ 95 cible~123 | attente=3 inconnus=28 | CSR=143 crees_ok=112 crees_inconnus=28 | DEL=19 suppr_ok=17 suppr_inconnus=0
+[reseau] actifs~ 95 cible~127 | attente=1 inconnus=32 | CSR=152 crees_ok=119 crees_inconnus=32 | DEL=25 suppr_ok=24 suppr_inconnus=0
+[reseau] actifs~ 91 cible~123 | attente=0 inconnus=33 | CSR=156 crees_ok=123 crees_inconnus=33 | DEL=33 suppr_ok=32 suppr_inconnus=0
+[reseau] actifs~ 94 cible~122 | attente=0 inconnus=33 | CSR=160 crees_ok=127 crees_inconnus=33 | DEL=37 suppr_ok=33 suppr_inconnus=0
+[reseau] actifs~ 92 cible~121 | attente=0 inconnus=33 | CSR=167 crees_ok=134 crees_inconnus=33 | DEL=45 suppr_ok=42 suppr_inconnus=0
+[reseau] actifs~ 88 cible~117 | attente=0 inconnus=33 | CSR=168 crees_ok=135 crees_inconnus=33 | DEL=50 suppr_ok=47 suppr_inconnus=0
+[reseau] actifs~ 81 cible~116 | attente=0 inconnus=33 | CSR=175 crees_ok=139 crees_inconnus=33 | DEL=58 suppr_ok=58 suppr_inconnus=0
+[reseau] actifs~ 77 cible~111 | attente=0 inconnus=31 | CSR=179 crees_ok=142 crees_inconnus=33 | DEL=65 suppr_ok=65 suppr_inconnus=0
+[reseau] actifs~ 74 cible~102 | attente=1 inconnus=30 | CSR=184 crees_ok=150 crees_inconnus=33 | DEL=79 suppr_ok=76 suppr_inconnus=0
+[reseau] actifs~ 75 cible~ 96 | attente=2 inconnus=16 | CSR=195 crees_ok=155 crees_inconnus=34 | DEL=80 suppr_ok=80 suppr_inconnus=0
+[reseau] actifs~ 86 cible~ 94 | attente=0 inconnus=12 | CSR=203 crees_ok=167 crees_inconnus=36 | DEL=85 suppr_ok=81 suppr_inconnus=0
+[reseau] actifs~ 81 cible~ 90 | attente=0 inconnus=8 | CSR=209 crees_ok=171 crees_inconnus=36 | DEL=90 suppr_ok=90 suppr_inconnus=0
+[reseau] actifs~ 83 cible~ 86 | attente=0 inconnus=8 | CSR=212 crees_ok=176 crees_inconnus=36 | DEL=98 suppr_ok=93 suppr_inconnus=0
+[reseau] actifs~ 82 cible~ 86 | attente=1 inconnus=4 | CSR=221 crees_ok=184 crees_inconnus=36 | DEL=103 suppr_ok=102 suppr_inconnus=0
+[reseau] actifs~ 81 cible~ 85 | attente=0 inconnus=4 | CSR=225 crees_ok=187 crees_inconnus=37 | DEL=106 suppr_ok=106 suppr_inconnus=0
+[reseau] actifs~ 79 cible~ 81 | attente=0 inconnus=4 | CSR=227 crees_ok=190 crees_inconnus=37 | DEL=112 suppr_ok=111 suppr_inconnus=0
+[reseau] actifs~ 79 cible~ 81 | attente=0 inconnus=4 | CSR=233 crees_ok=196 crees_inconnus=37 | DEL=118 suppr_ok=117 suppr_inconnus=0
+[reseau] actifs~ 84 cible~ 85 | attente=0 inconnus=4 | CSR=240 crees_ok=203 crees_inconnus=37 | DEL=121 suppr_ok=119 suppr_inconnus=0
+[reseau] actifs~ 83 cible~ 85 | attente=0 inconnus=4 | CSR=246 crees_ok=209 crees_inconnus=37 | DEL=127 suppr_ok=126 suppr_inconnus=0
+[reseau] actifs~ 88 cible~ 91 | attente=1 inconnus=4 | CSR=255 crees_ok=217 crees_inconnus=37 | DEL=130 suppr_ok=129 suppr_inconnus=0
+[reseau] actifs~ 89 cible~ 98 | attente=0 inconnus=5 | CSR=262 crees_ok=220 crees_inconnus=38 | DEL=131 suppr_ok=131 suppr_inconnus=0
+[reseau] actifs~ 93 cible~102 | attente=0 inconnus=4 | CSR=274 crees_ok=230 crees_inconnus=38 | DEL=137 suppr_ok=137 suppr_inconnus=0
+[reseau] actifs~ 95 cible~107 | attente=3 inconnus=4 | CSR=284 crees_ok=236 crees_inconnus=40 | DEL=141 suppr_ok=141 suppr_inconnus=0
+[reseau] actifs~ 97 cible~109 | attente=3 inconnus=11 | CSR=290 crees_ok=240 crees_inconnus=47 | DEL=144 suppr_ok=143 suppr_inconnus=0
+[reseau] actifs~ 97 cible~112 | attente=6 inconnus=14 | CSR=298 crees_ok=242 crees_inconnus=50 | DEL=149 suppr_ok=145 suppr_inconnus=0
+[reseau] actifs~ 97 cible~118 | attente=2 inconnus=21 | CSR=307 crees_ok=248 crees_inconnus=57 | DEL=152 suppr_ok=151 suppr_inconnus=0
+[reseau] actifs~ 96 cible~119 | attente=4 inconnus=22 | CSR=313 crees_ok=250 crees_inconnus=59 | DEL=156 suppr_ok=154 suppr_inconnus=0
+[reseau] actifs~ 93 cible~123 | attente=2 inconnus=27 | CSR=322 crees_ok=255 crees_inconnus=64 | DEL=162 suppr_ok=162 suppr_inconnus=0
+[reseau] actifs~ 96 cible~125 | attente=3 inconnus=29 | CSR=328 crees_ok=259 crees_inconnus=66 | DEL=166 suppr_ok=163 suppr_inconnus=0
+[reseau] actifs~ 97 cible~124 | attente=0 inconnus=32 | CSR=332 crees_ok=263 crees_inconnus=69 | DEL=171 suppr_ok=166 suppr_inconnus=0
+[reseau] actifs~ 97 cible~124 | attente=0 inconnus=32 | CSR=338 crees_ok=269 crees_inconnus=69 | DEL=176 suppr_ok=172 suppr_inconnus=0
+[reseau] actifs~ 93 cible~123 | attente=0 inconnus=32 | CSR=341 crees_ok=272 crees_inconnus=69 | DEL=181 suppr_ok=179 suppr_inconnus=0
+[reseau] actifs~ 93 cible~124 | attente=0 inconnus=31 | CSR=345 crees_ok=276 crees_inconnus=69 | DEL=183 suppr_ok=183 suppr_inconnus=0
+[reseau] actifs~ 90 cible~117 | attente=0 inconnus=31 | CSR=347 crees_ok=278 crees_inconnus=69 | DEL=191 suppr_ok=188 suppr_inconnus=0
+[reseau] actifs~ 83 cible~114 | attente=0 inconnus=29 | CSR=350 crees_ok=279 crees_inconnus=69 | DEL=196 suppr_ok=196 suppr_inconnus=0
+[reseau] actifs~ 88 cible~106 | attente=0 inconnus=22 | CSR=357 crees_ok=288 crees_inconnus=69 | DEL=203 suppr_ok=200 suppr_inconnus=0
+[reseau] actifs~ 87 cible~105 | attente=0 inconnus=19 | CSR=361 crees_ok=292 crees_inconnus=69 | DEL=206 suppr_ok=205 suppr_inconnus=0
+[reseau] actifs~ 86 cible~ 98 | attente=1 inconnus=12 | CSR=367 crees_ok=297 crees_inconnus=69 | DEL=212 suppr_ok=211 suppr_inconnus=0
+[reseau] actifs~ 84 cible~ 93 | attente=0 inconnus=11 | CSR=369 crees_ok=299 crees_inconnus=70 | DEL=217 suppr_ok=215 suppr_inconnus=0
+[reseau] actifs~ 83 cible~ 93 | attente=0 inconnus=6 | CSR=378 crees_ok=304 crees_inconnus=70 | DEL=221 suppr_ok=221 suppr_inconnus=0
+[reseau] actifs~ 82 cible~ 87 | attente=0 inconnus=4 | CSR=381 crees_ok=310 crees_inconnus=70 | DEL=228 suppr_ok=228 suppr_inconnus=0
+[reseau] actifs~ 85 cible~ 86 | attente=0 inconnus=1 | CSR=385 crees_ok=315 crees_inconnus=70 | DEL=230 suppr_ok=230 suppr_inconnus=0
+[reseau] actifs~ 83 cible~ 82 | attente=0 inconnus=1 | CSR=389 crees_ok=319 crees_inconnus=70 | DEL=237 suppr_ok=236 suppr_inconnus=0
+[reseau] actifs~ 85 cible~ 84 | attente=0 inconnus=1 | CSR=394 crees_ok=324 crees_inconnus=70 | DEL=240 suppr_ok=239 suppr_inconnus=0
+[reseau] actifs~ 80 cible~ 86 | attente=0 inconnus=1 | CSR=401 crees_ok=326 crees_inconnus=70 | DEL=246 suppr_ok=246 suppr_inconnus=0
+[reseau] actifs~ 85 cible~ 83 | attente=0 inconnus=1 | CSR=405 crees_ok=335 crees_inconnus=70 | DEL=253 suppr_ok=250 suppr_inconnus=0
+[reseau] actifs~ 89 cible~ 87 | attente=0 inconnus=1 | CSR=412 crees_ok=342 crees_inconnus=70 | DEL=255 suppr_ok=253 suppr_inconnus=0
+[reseau] actifs~ 87 cible~ 92 | attente=1 inconnus=1 | CSR=420 crees_ok=346 crees_inconnus=70 | DEL=259 suppr_ok=259 suppr_inconnus=0
+[reseau] actifs~ 94 cible~ 98 | attente=0 inconnus=3 | CSR=427 crees_ok=353 crees_inconnus=72 | DEL=259 suppr_ok=259 suppr_inconnus=0
+[reseau] actifs~ 96 cible~100 | attente=0 inconnus=3 | CSR=432 crees_ok=359 crees_inconnus=72 | DEL=263 suppr_ok=263 suppr_inconnus=0
+[reseau] actifs~ 96 cible~105 | attente=1 inconnus=7 | CSR=440 crees_ok=360 crees_inconnus=77 | DEL=264 suppr_ok=264 suppr_inconnus=0
+[reseau] actifs~ 97 cible~113 | attente=6 inconnus=9 | CSR=449 crees_ok=363 crees_inconnus=79 | DEL=266 suppr_ok=266 suppr_inconnus=0
+[reseau] actifs~ 97 cible~112 | attente=4 inconnus=16 | CSR=453 crees_ok=363 crees_inconnus=86 | DEL=270 suppr_ok=266 suppr_inconnus=0
+[reseau] actifs~ 94 cible~120 | attente=2 inconnus=20 | CSR=466 crees_ok=369 crees_inconnus=90 | DEL=275 suppr_ok=275 suppr_inconnus=0
+[reseau] actifs~ 96 cible~123 | attente=1 inconnus=26 | CSR=472 crees_ok=374 crees_inconnus=96 | DEL=278 suppr_ok=278 suppr_inconnus=0
+[reseau] actifs~ 97 cible~127 | attente=3 inconnus=27 | CSR=478 crees_ok=378 crees_inconnus=97 | DEL=281 suppr_ok=281 suppr_inconnus=0
+[reseau] actifs~ 94 cible~124 | attente=0 inconnus=30 | CSR=479 crees_ok=378 crees_inconnus=100 | DEL=284 suppr_ok=284 suppr_inconnus=0
+[reseau] actifs~ 94 cible~129 | attente=1 inconnus=30 | CSR=487 crees_ok=382 crees_inconnus=100 | DEL=288 suppr_ok=288 suppr_inconnus=0
+[reseau] actifs~ 94 cible~126 | attente=0 inconnus=32 | CSR=491 crees_ok=388 crees_inconnus=102 | DEL=294 suppr_ok=294 suppr_inconnus=0
+[reseau] actifs~ 94 cible~122 | attente=0 inconnus=32 | CSR=495 crees_ok=393 crees_inconnus=102 | DEL=302 suppr_ok=299 suppr_inconnus=0
+[reseau] actifs~ 91 cible~120 | attente=0 inconnus=30 | CSR=499 crees_ok=397 crees_inconnus=102 | DEL=306 suppr_ok=306 suppr_inconnus=0
+[reseau] actifs~ 90 cible~115 | attente=0 inconnus=30 | CSR=501 crees_ok=399 crees_inconnus=102 | DEL=314 suppr_ok=309 suppr_inconnus=0
+[reseau] actifs~ 85 cible~112 | attente=0 inconnus=25 | CSR=509 crees_ok=404 crees_inconnus=102 | DEL=319 suppr_ok=319 suppr_inconnus=0
+[reseau] actifs~ 86 cible~109 | attente=0 inconnus=23 | CSR=511 crees_ok=409 crees_inconnus=102 | DEL=323 suppr_ok=323 suppr_inconnus=0
+[reseau] actifs~ 90 cible~103 | attente=0 inconnus=16 | CSR=520 crees_ok=418 crees_inconnus=102 | DEL=331 suppr_ok=328 suppr_inconnus=0

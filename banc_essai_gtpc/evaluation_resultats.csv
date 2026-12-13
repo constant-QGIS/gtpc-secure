@@ -1,0 +1,19 @@
+scenario,attaque,run,detecte,latence_s,niveau
+Trafic faible (bénin),False,1,False,,-
+Trafic faible (bénin),False,2,False,,-
+Trafic faible (bénin),False,3,False,,-
+Trafic disperse modere (bénin),False,1,False,,-
+Trafic disperse modere (bénin),False,2,False,,-
+Trafic disperse modere (bénin),False,3,False,,-
+Flood sans usurpation,True,1,True,2.4,ELEVE
+Flood sans usurpation,True,2,True,3.3,ELEVE
+Flood sans usurpation,True,3,True,1.1,ELEVE
+Flood avec usurpation MME,True,1,True,3.0,ELEVE
+Flood avec usurpation MME,True,2,True,2.8,CRITIQUE
+Flood avec usurpation MME,True,3,True,2.7,ELEVE
+Attaque furtive (IMSI aleatoires),True,1,True,2.5,ELEVE
+Attaque furtive (IMSI aleatoires),True,2,True,3.3,ELEVE
+Attaque furtive (IMSI aleatoires),True,3,True,3.2,ELEVE
+Attaque distribuee (4 sources),True,1,True,8.0,DISTRIBUE
+Attaque distribuee (4 sources),True,2,True,6.7,DISTRIBUE
+Attaque distribuee (4 sources),True,3,True,6.5,DISTRIBUE
